@@ -1,6 +1,21 @@
+:root {
+  --network-bg: #f5f5f5;
+  --border-color: #e0e0e0;
+  --node-color: #ffffff;
+  --node-border: #cccccc;
+  --node-border-active: #ff6f00;
+  --person-border-active: #007bff;
+  --link-color: #cccccc;
+  --link-color-active: #ff6f00;
+  --text-color: #333333;
+  --text-color-active: #000000;
+  --spinner-bg: rgba(255, 255, 255, 0.8);
+}
+
 #network svg {
-  border: 1px solid lightgrey;
+  border: 1px solid var(--border-color);
   border-radius: .25rem;
+  background-color: var(--network-bg);
 }
 
 image.collab, rect.collab, image.person, circle.person, line.edge {
@@ -8,10 +23,16 @@ image.collab, rect.collab, image.person, circle.person, line.edge {
   transform: scale(1);
 }
 
-rect.collab, circle.person, line.edge {
-  stroke: lightgrey;
+rect.collab, circle.person {
+  stroke: var(--node-border);
   stroke-width: .5;
   fill: none;
+}
+
+line.edge {
+    stroke: var(--link-color);
+    stroke-width: .5;
+    fill: none;
 }
 
 g.active image.collab, g.active image.person, g.active rect.collab, g.active circle.person {
@@ -19,17 +40,17 @@ g.active image.collab, g.active image.person, g.active rect.collab, g.active cir
 }
 
 g.active rect.collab {
-  stroke: orangered;
+  stroke: var(--node-border-active);
   stroke-width: 1;
 }
 
 g.active circle.person {
-  stroke: dodgerblue;
+  stroke: var(--person-border-active);
   stroke-width: 1;
 }
 
 line.edge.active {
-  stroke: orange;
+  stroke: var(--link-color-active);
   stroke-width: 1.5;
 }
 
@@ -39,10 +60,12 @@ line.edge.active {
   font-weight: bold;
   pointer-events: none;
   opacity: 0;
+  fill: var(--text-color);
 }
 
 #title-text.active {
   opacity: 1;
+  fill: var(--text-color-active);
 }
 
 #title-text tspan {
@@ -71,5 +94,5 @@ line.edge.active {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: white;
+  background-color: var(--spinner-bg);
 }
