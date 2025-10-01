@@ -40,7 +40,6 @@ function Network({
 
     // create edges
     let edge = graph.append('g')
-      .attr('stroke', 'lightgrey')
       .attr('stroke-width', 0.5)
       .selectAll('line');
 
@@ -50,7 +49,6 @@ function Network({
 
     // create collab nodes
     let collab = graph.append('g')
-      .attr('stroke', '#fff')
       .attr('stroke-width', 1.5)
       .selectAll('g');
 
@@ -408,12 +406,12 @@ function Network({
           && (
           <div
             id="spinner"
-            className={`d-flex flex-column ${showSpinner ? 'spinning' : ''}`}
+            className={`d-flex flex-column align-items-center justify-content-center ${showSpinner ? 'spinning' : ''}`}
           >
-            <Spinner animation="border" role="status">
+            <Spinner animation="border" role="status" style={{ width: '3rem', height: '3rem' }}>
               <span className="sr-only">Loading network...</span>
             </Spinner>
-            <span className="ml-3">{loadMessage}</span>
+            <span className="mt-3 h5 text-muted">{loadMessage}</span>
           </div>
           )}
       </div>
